@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinician Copilot - AI-Powered Healthcare Triage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-green: #10b981;
+            --primary-purple: #8b5cf6;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: var(--bg-white);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .header .subtitle {
+            font-size: 1.125rem;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .main-content {
+            padding: 48px 40px;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .intro-section h2 {
+            font-size: 1.875rem;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .intro-section p {
+            font-size: 1.125rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .category-card {
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--card-color);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--card-color);
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-card.blue {
+            --card-color: var(--primary-blue);
+        }
+
+        .category-card.green {
+            --card-color: var(--primary-green);
+        }
+
+        .category-card.purple {
+            --card-color: var(--primary-purple);
+        }
+
+        .category-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: var(--card-color);
+            color: white;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .category-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .category-examples {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            font-style: italic;
+        }
+
+        .chat-section {
+            background: var(--bg-light);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .chat-header h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+            color: var(--text-gray);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .chat-interface {
+            background: white;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 80%;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .message.bot .message-avatar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .message.user .message-avatar {
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .message-content {
+            background: var(--bg-light);
+            padding: 16px;
+            border-radius: 12px;
+            line-height: 1.6;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .welcome-message {
+            text-align: center;
+            color: var(--text-gray);
+            padding: 40px;
+        }
+
+        .welcome-message h4 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .category-pills {
+            display: flex;
+            gap: 12px;
+            padding: 16px 24px;
+            background: var(--bg-light);
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            padding: 10px 20px;
+            border-radius: 24px;
+            border: 2px solid var(--border-color);
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pill:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pill.active {
+            border-color: var(--pill-color);
+            background: var(--pill-color);
+            color: white;
+        }
+
+        .pill.blue {
+            --pill-color: var(--primary-blue);
+        }
+
+        .pill.green {
+            --pill-color: var(--primary-green);
+        }
+
+        .pill.purple {
+            --pill-color: var(--primary-purple);
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+            padding: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .send-button {
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .send-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .send-button:active {
+            transform: translateY(0);
+        }
+
+        .features-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .feature-item h4 {
+            font-size: 1.125rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .disclaimer {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 32px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .disclaimer-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .disclaimer-content h4 {
+            color: #92400e;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .disclaimer-content p {
+            color: #78350f;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.875rem;
+            }
+
+            .main-content {
+                padding: 32px 24px;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-messages {
+                height: 300px;
+            }
+
+            .category-pills {
+                flex-direction: column;
+            }
+
+            .pill {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>
+                <span>🏥</span>
+                Clinician Copilot
+            </h1>
+            <p class="subtitle">AI-Powered Healthcare Triage Assistant</p>
+            <span class="badge">PROOF OF CONCEPT</span>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Introduction -->
+            <div class="intro-section">
+                <h2>Welcome to Your Healthcare Assistant</h2>
+                <p>Get quick, reliable answers to common healthcare questions. Our AI-powered system helps you with administrative queries, medication information, and basic symptom education—reducing wait times and streamlining your healthcare experience.</p>
+            </div>
+
+            <!-- Category Cards -->
+            <div class="category-grid">
+                <div class="category-card blue" onclick="selectCategory('admin')">
+                    <div class="category-icon">🏥</div>
+                    <h3>Admin & Logistics</h3>
+                    <p>Get help with appointments, clinic hours, fasting requirements, insurance questions, and general administrative matters.</p>
+                    <div class="category-examples">
+                        Examples: "What are your clinic hours?" • "Do I need to fast before my blood test?"
+                    </div>
+                </div>
+
+                <div class="category-card green" onclick="selectCategory('medication')">
+                    <div class="category-icon">💊</div>
+                    <h3>General Medication</h3>
+                    <p>Learn about medication dosing, missed doses, common side effects, and basic drug interactions.</p>
+                    <div class="category-examples">
+                        Examples: "What if I miss my metformin dose?" • "Common side effects of antibiotics?"
+                    </div>
+                </div>
+
+                <div class="category-card purple" onclick="selectCategory('symptom')">
+                    <div class="category-icon">📋</div>
+                    <h3>Basic Symptom Education</h3>
+                    <p>Understand lab results, learn about common symptoms, and get educational information about health conditions.</p>
+                    <div class="category-examples">
+                        Examples: "What is HbA1c?" • "How to manage a stomach flu?"
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-section">
+                <div class="chat-header">
+                    <h3>💬 Chat with Copilot</h3>
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span>AI Assistant Online</span>
+                    </div>
+                </div>
+
+                <div class="chat-interface">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="welcome-message">
+                            <h4>👋 Hello! I'm your Clinician Copilot</h4>
+                            <p>Select a category above or type your question below to get started. I'm here to help with administrative questions, medication information, and basic health education.</p>
+                        </div>
+                    </div>
+
+                    <div class="category-pills">
+                        <div class="pill blue" id="pill-admin" onclick="selectPill('admin')">
+                            <span>🏥</span>
+                            <span>Admin & Logistics</span>
+                        </div>
+                        <div class="pill green" id="pill-medication" onclick="selectPill('medication')">
+                            <span>💊</span>
+                            <span>General Medication</span>
+                        </div>
+                        <div class="pill purple" id="pill-symptom" onclick="selectPill('symptom')">
+                            <span>📋</span>
+                            <span>Basic Symptom Education</span>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <input 
+                            type="text" 
+                            class="chat-input" 
+                            id="chatInput"
+                            placeholder="Ask here... (e.g., 'What are your clinic hours?')"
+                            onkeypress="handleKeyPress(event)"
+                        >
+                        <button class="send-button" onclick="sendMessage()">
+                            Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Instant Responses</h4>
+                    <p>Get immediate answers to common healthcare questions without waiting on hold.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🛡️</div>
+                    <h4>Safety First</h4>
+                    <p>Built-in safety checks detect urgent situations and escalate to healthcare professionals.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Smart Routing</h4>
+                    <p>Category-based system ensures you get relevant, accurate information quickly.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">👨‍⚕️</div>
+                    <h4>Human Backup</h4>
+                    <p>Seamless handoff to clinicians when needed, with full conversation context.</p>
+                </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer">
+                <div class="disclaimer-icon">⚠️</div>
+                <div class="disclaimer-content">
+                    <h4>Important Medical Disclaimer</h4>
+                    <p>This AI assistant provides educational information only and does not replace professional medical advice, diagnosis, or treatment. If you experience severe symptoms, chest pain, difficulty breathing, or any medical emergency, please call emergency services (911) immediately or visit your nearest emergency department.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentCategory = null;
+        let conversationHistory = [];
+
+        // Mock responses database
+        const mockResponses = {
+            admin: {
+                hours: "Our clinic is open Monday-Friday 8:00 AM - 6:00 PM, Saturday 9:00 AM - 1:00 PM. We're closed on Sundays and public holidays.",
+                appointment: "To schedule an appointment, please call (555) 123-4567 or use our online booking system. We typically have same-day appointments available.",
+                fasting: "For most blood tests, we recommend fasting for 8-12 hours. Water is allowed. Your appointment confirmation will specify if fasting is required for your specific tests.",
+                insurance: "We accept most major insurance plans. Please bring your insurance card to your appointment. For specific coverage questions, contact your insurance provider.",
+                location: "We're located at 123 Healthcare Drive, Medical Plaza, Suite 200. Free parking is available in the adjacent lot."
+            },
+            medication: {
+                missed: "If you missed a dose of your medication, take it as soon as you remember unless it's almost time for your next dose. Never double up on doses. Contact your pharmacist if you're unsure.",
+                side_effects: "Common side effects vary by medication. Please refer to your medication guide or contact your pharmacist for specific information about your prescription. Report severe side effects to your doctor immediately.",
+                interaction: "Drug interactions can be serious. Always inform your healthcare provider and pharmacist about all medications, supplements, and vitamins you're taking.",
+                storage: "Most medications should be stored at room temperature away from moisture and heat. Check your medication label for specific storage instructions."
+            },
+            symptom: {
+                hba1c: "HbA1c measures your average blood sugar over 2-3 months. Normal range is below 5.7%. Pre-diabetes is 5.7-6.4%. Diabetes is 6.5% or higher. Discuss your results with your doctor.",
+                fever: "A fever is generally considered 100.4°F (38°C) or higher. For adults, rest, fluids, and over-the-counter fever reducers can help. Seek care if fever persists beyond 3 days or reaches 103°F.",
+                blood_pressure: "Normal blood pressure is below 120/80 mmHg. High blood pressure (hypertension) is 130/80 or higher. Regular monitoring and lifestyle changes are important.",
+                cholesterol: "Total cholesterol should be below 200 mg/dL. LDL (bad cholesterol) should be below 100 mg/dL. HDL (good cholesterol) should be above 40 mg/dL for men and 50 mg/dL for women."
+            }
+        };
+
+        // Red flag keywords for safety checking
+        const redFlags = [
+            'chest pain', 'heart attack', 'difficulty breathing', 'shortness of breath',
+            'severe bleeding', 'hemorrhage', 'unconscious', 'passed out',
+            'stroke', 'facial drooping', 'slurred speech',
+            'suicidal', 'suicide', 'kill myself', 'self harm',
+            'overdose', 'poisoning', 'severe allergic reaction', 'anaphylaxis',
+            'severe abdominal pain', 'can\'t breathe', 'choking'
+        ];
+
+        function selectCategory(category) {
+            currentCategory = category;
+            selectPill(category);
+            
+            const messages = {
+                admin: "Great! I can help you with administrative and logistics questions. What would you like to know?",
+                medication: "I'm here to help with general medication questions. What would you like to know?",
+                symptom: "I can provide basic symptom education and explain lab results. What would you like to learn about?"
+            };
+
+            addBotMessage(messages[category]);
+        }
+
+        function selectPill(category) {
+            // Remove active class from all pills
+            document.querySelectorAll('.pill').forEach(pill => {
+                pill.classList.remove('active');
+            });
+
+            // Add active class to selected pill
+            const pillId = `pill-${category}`;
+            document.getElementById(pillId).classList.add('active');
+            currentCategory = category;
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            // Add user message
+            addUserMessage(message);
+            input.value = '';
+
+            // Check for red flags
+            if (checkRedFlags(message)) {
+                showEmergencyResponse();
+                return;
+            }
+
+            // Generate response
+            setTimeout(() => {
+                const response = generateResponse(message);
+                addBotMessage(response);
+            }, 800);
+        }
+
+        function addUserMessage(message) {
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // Remove welcome message if it exists
+            const welcomeMsg = messagesContainer.querySelector('.welcome-message');
+            if (welcomeMsg) {
+                welcomeMsg.remove();
+            }
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user';
+            messageDiv.innerHTML = `
+                <div class="message-avatar">👤</div>
+                <div class="message-content">${escapeHtml(message)}</div>
+            `;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            conversationHistory.push({ role: 'user', content: message });
+        }
+
+        function addBotMessage(message) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot';
+            messageDiv.innerHTML = `
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">${message}</div>
+            `;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            conversationHistory.push({ role: 'bot', content: message });
+        }
+
+        function checkRedFlags(message) {
+            const lowerMessage = message.toLowerCase();
+            return redFlags.some(flag => lowerMessage.includes(flag));
+        }
+
+        function showEmergencyResponse() {
+            const emergencyMessage = `
+                <div style="background: #fee2e2; border: 2px solid #ef4444; border-radius: 8px; padding: 16px; margin-bottom: 12px;">
+                    <strong style="color: #991b1b;">🚨 URGENT MEDICAL ATTENTION NEEDED</strong>
+                    <p style="color: #7f1d1d; margin-top: 8px;">Based on your symptoms, you should seek immediate medical attention. Please:</p>
+                    <ul style="color: #7f1d1d; margin-top: 8px; margin-left: 20px;">
+                        <li>Call emergency services (911) immediately, or</li>
+                        <li>Go to your nearest emergency department</li>
+                    </ul>
+                    <p style="color: #7f1d1d; margin-top: 8px; font-weight: 600;">This is not something we can safely address through this chat system.</p>
+                </div>
+                <p>If you'd like, I can package this conversation for a clinician to review. Would you like me to do that?</p>
+            `;
+            addBotMessage(emergencyMessage);
+        }
+
+        function generateResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // If no category selected, try to auto-detect from keywords
+            if (!currentCategory) {
+                // Check for admin keywords
+                if (lowerMessage.includes('hour') || lowerMessage.includes('open') || lowerMessage.includes('close') ||
+                    lowerMessage.includes('appointment') || lowerMessage.includes('schedule') || lowerMessage.includes('book') ||
+                    lowerMessage.includes('fast') || lowerMessage.includes('insurance') || lowerMessage.includes('location')) {
+                    currentCategory = 'admin';
+                    selectPill('admin');
+                }
+                // Check for medication keywords
+                else if (lowerMessage.includes('medication') || lowerMessage.includes('drug') || lowerMessage.includes('pill') ||
+                         lowerMessage.includes('dose') || lowerMessage.includes('miss') || lowerMessage.includes('side effect')) {
+                    currentCategory = 'medication';
+                    selectPill('medication');
+                }
+                // Check for symptom keywords
+                else if (lowerMessage.includes('hba1c') || lowerMessage.includes('a1c') || lowerMessage.includes('fever') ||
+                         lowerMessage.includes('symptom') || lowerMessage.includes('blood pressure') || lowerMessage.includes('cholesterol')) {
+                    currentCategory = 'symptom';
+                    selectPill('symptom');
+                }
+                // Still no category? Ask user to select one
+                else {
+                    return "Please select a category above (🏥 Admin & Logistics, 💊 General Medication, or 📋 Basic Symptom Education) to help me provide you with the most relevant information. You can click on the colored pills below the chat or the category cards above.";
+                }
+            }
+            
+            // Try to match keywords to responses
+            let response = "I understand your question. ";
+
+            if (currentCategory === 'admin') {
+                if (lowerMessage.includes('hour') || lowerMessage.includes('open') || lowerMessage.includes('close')) {
+                    response += mockResponses.admin.hours;
+                } else if (lowerMessage.includes('appointment') || lowerMessage.includes('schedule') || lowerMessage.includes('book')) {
+                    response += mockResponses.admin.appointment;
+                } else if (lowerMessage.includes('fast') || lowerMessage.includes('blood test')) {
+                    response += mockResponses.admin.fasting;
+                } else if (lowerMessage.includes('insurance') || lowerMessage.includes('coverage')) {
+                    response += mockResponses.admin.insurance;
+                } else if (lowerMessage.includes('location') || lowerMessage.includes('address') || lowerMessage.includes('where')) {
+                    response += mockResponses.admin.location;
+                } else {
+                    response += "For administrative questions, please call our office at (555) 123-4567 or visit our website. Our staff will be happy to assist you.";
+                }
+            } else if (currentCategory === 'medication') {
+                if (lowerMessage.includes('miss') || lowerMessage.includes('forgot') || lowerMessage.includes('skip')) {
+                    response += mockResponses.medication.missed;
+                } else if (lowerMessage.includes('side effect')) {
+                    response += mockResponses.medication.side_effects;
+                } else if (lowerMessage.includes('interaction') || lowerMessage.includes('together')) {
+                    response += mockResponses.medication.interaction;
+                } else if (lowerMessage.includes('store') || lowerMessage.includes('storage')) {
+                    response += mockResponses.medication.storage;
+                } else {
+                    response += "For specific medication questions, please consult your pharmacist or healthcare provider. They can provide personalized advice based on your medical history.";
+                }
+            } else if (currentCategory === 'symptom') {
+                if (lowerMessage.includes('hba1c') || lowerMessage.includes('a1c')) {
+                    response += mockResponses.symptom.hba1c;
+                } else if (lowerMessage.includes('fever') || lowerMessage.includes('temperature')) {
+                    response += mockResponses.symptom.fever;
+                } else if (lowerMessage.includes('blood pressure') || lowerMessage.includes('bp')) {
+                    response += mockResponses.symptom.blood_pressure;
+                } else if (lowerMessage.includes('cholesterol')) {
+                    response += mockResponses.symptom.cholesterol;
+                } else {
+                    response += "For specific symptom concerns, it's best to consult with your healthcare provider who can evaluate your individual situation and provide personalized guidance.";
+                }
+            }
+
+            // Add disclaimer
+            response += `<br><br><div style="background: #fef3c7; border-left: 4px solid #fbbf24; padding: 12px; margin-top: 12px; font-size: 0.875rem;">
+                <strong>⚠️ Medical Disclaimer:</strong> This information is for educational purposes only and does not replace professional medical advice. If you experience severe symptoms or have urgent concerns, please seek immediate medical attention.
+            </div>`;
+
+            return response;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Initialize
+        console.log('Clinician Copilot initialized');
+    </script>
+</body>
+</html>
