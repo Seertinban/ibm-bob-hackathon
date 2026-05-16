@@ -1,5 +1,5 @@
 import express from 'express';
-import huggingfaceService from '../services/huggingfaceService.js';
+import clinicalAIService from '../services/clinicalAIService.js';
 import safetyChecker from '../services/safetyChecker.js';
 import sessionManager from '../services/sessionManager.js';
 
@@ -11,7 +11,7 @@ const router = express.Router();
  */
 router.post('/', async (req, res) => {
     try {
-        const { message, category, sessionId } = req.body;
+        const { message, diagnosis, sessionId } = req.body;
 
         // Validate input
         if (!message || typeof message !== 'string') {
@@ -31,10 +31,9 @@ router.post('/', async (req, res) => {
             session = sessionManager.getSession(sessionId);
         }
 
-        // Update category if provided
-        if (category) {
-            sessionManager.setCategory(currentSessionId, category);
-            session.category = category;
+        // Store diagnosis in session if provided
+        if (diagnosis) {
+            session.diagnosis = diagnosis;
         }
 
         // Add user message to history
@@ -53,7 +52,6 @@ router.post('/', async (req, res) => {
                 safetyStatus: safetyCheck.status,
                 escalationRequired: true,
                 escalationMessage: safetyCheck.message,
-                category: session.category,
                 conversationHistory: session.conversationHistory
             });
         }
@@ -68,7 +66,6 @@ router.post('/', async (req, res) => {
                 safetyStatus: 'safe',
                 escalationRequired: true,
                 escalationMessage: safetyChecker.getEscalationOfferMessage(),
-                category: session.category,
                 conversationHistory: session.conversationHistory
             });
         }
@@ -83,24 +80,16 @@ router.post('/', async (req, res) => {
                 safetyStatus: 'safe',
                 escalationOffered: true,
                 escalationMessage: safetyChecker.getEscalationOfferMessage(),
-                category: session.category,
                 conversationHistory: session.conversationHistory
             });
         }
 
-        // Generate AI response using Hugging Face
-        let aiResponse;
-        
-        if (huggingfaceService.isConfigured()) {
-            aiResponse = await huggingfaceService.generateResponse(
-                message,
-                session.category || 'symptom',
-                session.conversationHistory
-            );
-        } else {
-            // Fallback if Hugging Face is not configured
-            aiResponse = "I apologize, but the AI service is not currently configured. Please ensure you have set up your Hugging Face API key in the .env file. For immediate assistance, please call our office at (555) 123-4567.";
-        }
+        // Generate AI response using Clinical AI Service
+        const aiResponse = await clinicalAIService.generateResponse(
+            message,
+            session.diagnosis,
+            session.conversationHistory
+        );
 
         // Add AI response to history
         sessionManager.addMessage(currentSessionId, 'assistant', aiResponse);
@@ -115,7 +104,6 @@ router.post('/', async (req, res) => {
             disclaimer: disclaimer,
             safetyStatus: 'safe',
             escalationRequired: false,
-            category: session.category,
             messageCount: session.conversationHistory.length
         });
 
@@ -123,6 +111,82 @@ router.post('/', async (req, res) => {
         console.error('Chat endpoint error:', error);
         res.status(500).json({
             error: 'An error occurred processing your message',
+            details: process.env.NODE_ENV === 'development' ? error.message : undefined
+        });
+    }
+});
+
+/**
+ * POST /api/chat/appointment
+ * Process appointment audio recording
+ */
+router.post('/appointment', async (req, res) => {
+    try {
+        const { audioData, sessionId } = req.body;
+
+        if (!audioData) {
+            return res.status(400).json({
+                error: 'Audio data is required'
+            });
+        }
+
+        // Process audio with Clinical AI Service
+        const result = await clinicalAIService.processAppointmentAudio(audioData);
+
+        // Store diagnosis in session if provided
+        if (sessionId) {
+            const session = sessionManager.getSession(sessionId);
+            if (session) {
+                session.diagnosis = result.diagnosis;
+            }
+        }
+
+        res.json({
+            success: true,
+            transcript: result.transcript,
+            clinicalNote: result.clinicalNote,
+            diagnosis: result.diagnosis,
+            message: 'Appointment processed successfully'
+        });
+
+    } catch (error) {
+        console.error('Appointment processing error:', error);
+        res.status(500).json({
+            error: 'Failed to process appointment audio',
+            details: process.env.NODE_ENV === 'development' ? error.message : undefined
+        });
+    }
+});
+
+/**
+ * POST /api/chat/symptom
+ * Analyze symptom image
+ */
+router.post('/symptom', async (req, res) => {
+    try {
+        const { imageData } = req.body;
+
+        if (!imageData) {
+            return res.status(400).json({
+                error: 'Image data is required'
+            });
+        }
+
+        // Analyze image with Clinical AI Service
+        const analysis = await clinicalAIService.analyzeSymptomImage(imageData);
+
+        res.json({
+            success: true,
+            analysis: analysis.analysis,
+            severity: analysis.severity,
+            recommendations: analysis.recommendations,
+            confidence: analysis.confidence
+        });
+
+    } catch (error) {
+        console.error('Symptom analysis error:', error);
+        res.status(500).json({
+            error: 'Failed to analyze symptom image',
             details: process.env.NODE_ENV === 'development' ? error.message : undefined
         });
     }
@@ -165,7 +229,7 @@ router.get('/session/:sessionId', (req, res) => {
 
         res.json({
             sessionId: session.id,
-            category: session.category,
+            diagnosis: session.diagnosis,
             messageCount: session.conversationHistory.length,
             escalated: session.escalated,
             conversationHistory: session.conversationHistory
@@ -241,11 +305,11 @@ router.get('/escalated', (req, res) => {
 router.get('/stats', (req, res) => {
     try {
         const stats = sessionManager.getStats();
-        const hfStatus = huggingfaceService.getStatus();
+        const aiStatus = clinicalAIService.getStatus();
         
         res.json({
             sessions: stats,
-            huggingface: hfStatus,
+            clinicalAI: aiStatus,
             timestamp: new Date().toISOString()
         });
     } catch (error) {

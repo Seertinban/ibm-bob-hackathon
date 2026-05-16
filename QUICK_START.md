@@ -1,253 +1,226 @@
-# 🚀 Clinician Copilot - Quick Start Guide
+# Clinical AI - Quick Start Guide
 
-Get up and running in **under 60 seconds**!
+## 🚀 Getting Started (No Backend Required for POC)
 
----
+The Clinical AI application is a **standalone frontend POC** that works directly in your browser without any backend setup!
 
-## ⚡ Fastest Way to Run
+### Option 1: Direct Browser Access (Recommended for POC)
 
-### Option 1: Double-Click (Recommended)
+1. **Navigate to the frontend directory**:
+   ```bash
+   cd clinician-copilot-poc/frontend
+   ```
 
-1. Navigate to: `clinician-copilot-poc/frontend/`
-2. Double-click `index.html`
-3. Your default browser will open the application
-4. **Done!** Start chatting immediately
+2. **Open the application**:
+   - Double-click `index.html`, OR
+   - Right-click `index.html` → Open with → Your browser
 
-### Option 2: Right-Click
+3. **Start using the app**:
+   - The application loads immediately
+   - All features work client-side
+   - No server or API keys needed!
 
-1. Navigate to: `clinician-copilot-poc/frontend/`
-2. Right-click `index.html`
-3. Select "Open with" → Choose your browser
-4. **Done!** Application is ready
+### Option 2: With Backend (Optional - For Future Development)
 
-### Option 3: Drag & Drop
+If you want to test the backend API:
 
-1. Open your web browser
-2. Drag `index.html` from the file explorer
-3. Drop it into the browser window
-4. **Done!** Start using the app
+1. **Install dependencies**:
+   ```bash
+   cd clinician-copilot-poc/backend
+   npm install
+   ```
 
----
+2. **Start the server**:
+   ```bash
+   npm start
+   ```
 
-## 🎯 First Steps
+3. **Server runs on**: `http://localhost:3000`
 
-### 1. Explore the Categories (30 seconds)
+## 📱 Using the Application
 
-Click on each colored card to see what they do:
-- **Blue Card** 🏥 - Admin & Logistics
-- **Green Card** 💊 - General Medication  
-- **Purple Card** 📋 - Basic Symptom Education
+### Step 1: Upload Appointment Recording
 
-### 2. Try Your First Chat (30 seconds)
+1. Click the **"Upload Appointment"** card
+2. Select any audio file (the POC simulates processing)
+3. Wait for the processing animation
+4. Your diagnosis will be displayed automatically
 
-**Easy Test**:
-1. Click the blue "Admin & Logistics" pill
-2. Type: `What are your clinic hours?`
-3. Press Enter
-4. See the instant response!
+### Step 2: Review Your Diagnosis
 
-### 3. Test Safety Features (30 seconds)
+After uploading, you'll see:
+- **Condition**: Your diagnosis (e.g., Ligma)
+- **Medications**: Prescribed drugs with dosages
+- **Follow-up**: Next appointment details
+- **Care Tasks**: Daily activities to track
 
-**Important Test**:
-1. Type: `I have severe chest pain`
-2. Press Enter
-3. Watch the emergency response activate
-4. This shows the safety-first design
+### Step 3: Chat with AI
 
----
+1. Scroll to the chat section
+2. Ask questions like:
+   - "When should I take my medication?"
+   - "What if I miss a dose?"
+   - "Tell me about my diagnosis"
+   - "When is my follow-up appointment?"
 
-## 📱 Test Scenarios
+### Step 4: Upload Symptom Images
 
-### Scenario A: Admin Question
-```
-1. Click "Admin & Logistics" pill
-2. Type: "Do I need to fast before my blood test?"
-3. Get instant fasting guidelines
-```
+1. Click **"Analyze Symptoms"** card
+2. Upload a photo
+3. Get AI-powered analysis
+4. Receive recommendations
 
-### Scenario B: Medication Question
-```
-1. Click "General Medication" pill
-2. Type: "What if I miss my dose?"
-3. Get missed dose instructions
-```
+### Step 5: Get Help When Needed
 
-### Scenario C: Health Education
-```
-1. Click "Basic Symptom Education" pill
-2. Type: "What is HbA1c?"
-3. Learn about the lab test
-```
+- Complex questions trigger automatic escalation
+- Click **"Need Help?"** for human clinician support
+- Full conversation context is preserved
 
-### Scenario D: Emergency Detection
-```
-1. Type: "I'm having difficulty breathing"
-2. See immediate emergency escalation
-3. System directs to call 911
-```
+## 🎯 Demo Scenarios
 
----
+### Scenario 1: Complete Patient Journey
 
-## 🎨 What You'll See
+1. Upload appointment recording
+2. Review generated diagnosis
+3. Ask: "When should I take Medication A?"
+4. Ask: "What are the side effects?"
+5. Upload a symptom photo
+6. Ask a complex question to trigger escalation
 
-### Homepage Features
+### Scenario 2: Medication Management
 
-✅ **Header**: Purple gradient with "Clinician Copilot" title  
-✅ **Category Cards**: Three interactive cards with icons  
-✅ **Chat Interface**: Real-time messaging with bot responses  
-✅ **Category Pills**: Quick-select buttons below chat  
-✅ **Status Indicator**: Green dot showing "AI Assistant Online"  
-✅ **Features Section**: Four benefit cards at bottom  
-✅ **Disclaimer**: Yellow warning box with medical disclaimer  
+1. Upload appointment
+2. Ask: "What medications am I on?"
+3. Ask: "What if I miss a dose?"
+4. Ask: "Can I take these together?"
 
----
+### Scenario 3: Follow-up Care
+
+1. Upload appointment
+2. Ask: "When is my next appointment?"
+3. Ask: "What should I do daily?"
+4. Ask: "How do I track my progress?"
 
 ## 🔧 Troubleshooting
 
-### Problem: Page won't open
-**Solution**: 
-- Ensure you're opening `index.html` (not a folder)
-- Try a different browser (Chrome, Firefox, Edge, Safari)
-- Check that JavaScript is enabled in your browser
-
-### Problem: Chat not responding
-**Solution**:
-- Refresh the page (F5 or Ctrl+R)
+### Application won't load
+- Ensure you're using a modern browser (Chrome, Firefox, Safari, Edge)
+- Try opening in incognito/private mode
 - Clear browser cache
-- Try typing a different question
 
-### Problem: Styling looks broken
-**Solution**:
-- Ensure you're using a modern browser (2020 or newer)
-- Try zooming to 100% (Ctrl+0)
-- Refresh the page
+### Upload not working
+- The POC simulates file processing
+- Any file type will work (it's a demo)
+- Wait for the processing animation to complete
 
----
+### Chat not responding
+- Make sure you've uploaded an appointment first
+- Check that the chat input is enabled
+- Refresh the page if needed
 
-## 💡 Pro Tips
+## 📊 Data Structure
 
-### Tip 1: Category Context
-Always select a category pill first for best results. The system uses this context to provide more relevant responses.
+The application uses this JSON structure for diagnoses:
 
-### Tip 2: Clear Questions
-Ask specific questions like:
-- ✅ "What are your clinic hours?"
-- ✅ "What if I miss my metformin dose?"
-- ❌ "Tell me about stuff"
+```json
+{
+  "patientId": "P12345",
+  "appointmentDate": "2026-05-16T10:30:00Z",
+  "diagnosis": {
+    "condition": "Ligma",
+    "icd10Code": "A00.0",
+    "severity": "moderate",
+    "notes": "Patient presents with typical symptoms..."
+  },
+  "medications": [
+    {
+      "name": "Medication A",
+      "dosage": "500mg",
+      "frequency": "twice daily",
+      "duration": "14 days",
+      "instructions": "Take with food"
+    }
+  ],
+  "followUp": {
+    "date": "2026-05-30T10:30:00Z",
+    "reason": "Check progress",
+    "type": "in-person"
+  },
+  "tasks": [
+    {
+      "task": "Rest and hydration",
+      "frequency": "daily",
+      "duration": "1 week"
+    }
+  ]
+}
+```
 
-### Tip 3: Test Red Flags
-Try these phrases to see safety detection:
-- "chest pain"
-- "difficulty breathing"
-- "severe bleeding"
-- "suicidal thoughts"
+## 🎨 Features Demonstrated
 
-### Tip 4: Mobile Testing
-The interface is responsive! Try resizing your browser window or opening on a mobile device.
+✅ **Post-Appointment Processing**
+- Speech-to-text simulation (GraniteSpeech placeholder)
+- Clinical note generation
+- Structured diagnosis extraction
 
----
+✅ **AI Chatbot**
+- Context-aware responses based on diagnosis
+- Medication information
+- Follow-up scheduling
+- Care task tracking
 
-## 📊 What's Working
+✅ **Symptom Analysis**
+- Image upload interface
+- AI analysis simulation
+- Recommendations
 
-This POC demonstrates:
+✅ **Escalation System**
+- Automatic complexity detection
+- Human clinician handoff
+- Full conversation context
 
-- ✅ Interactive UI with category routing
-- ✅ Real-time chat interface
-- ✅ Template-based responses
-- ✅ Red flag keyword detection
-- ✅ Emergency escalation flow
-- ✅ Medical disclaimers
-- ✅ Responsive design
-- ✅ Conversation history
+✅ **Smart Scheduling**
+- Medication reminders
+- Task tracking
+- Appointment management
 
----
+## 🔐 Privacy & Security
 
-## 🚫 What's NOT Working (By Design)
+**Current POC**:
+- All data stored in browser (localStorage)
+- No server transmission
+- No PHI/PII collection
+- Educational purposes only
 
-This is a POC, so these are intentionally simplified:
+**Production Requirements**:
+- HIPAA compliance
+- End-to-end encryption
+- Secure data storage
+- Audit logging
 
-- ❌ No real AI/LLM (uses templates)
-- ❌ No data persistence (refreshing clears chat)
-- ❌ No user authentication
-- ❌ No backend server
-- ❌ No database
-- ❌ No clinician dashboard (coming in Phase 2)
+## 📞 Support
 
----
+For questions or issues:
+- Review the main README.md
+- Check the SETUP_GUIDE.md
+- Examine the code comments
 
-## 📖 Next Steps
+## 🎓 Learning Resources
 
-### For Developers
-1. Read `README.md` for full documentation
-2. Review `clinician-copilot-plan.md` for architecture
-3. Check the code in `index.html` (it's all there!)
+- **Frontend**: `frontend/index.html` - Complete standalone app
+- **Backend**: `backend/src/` - API structure for future
+- **Services**: `backend/src/services/clinicalAIService.js` - AI logic
 
-### For Stakeholders
-1. Try all test scenarios above
-2. Read `DEMO_SCRIPT.md` for presentation guide
-3. Review the features section on the homepage
+## 🚀 Next Steps
 
-### For Everyone
-1. Explore the interface
-2. Test different questions
-3. Try to trigger red flags
-4. Imagine how this could help your clinic
-
----
-
-## 🎯 Success Checklist
-
-After 5 minutes, you should have:
-
-- [ ] Opened the application successfully
-- [ ] Clicked all three category cards
-- [ ] Sent at least one message in each category
-- [ ] Triggered a red flag response
-- [ ] Seen the medical disclaimer
-- [ ] Understood the basic concept
-- [ ] Identified potential use cases for your clinic
-
----
-
-## 📞 Need Help?
-
-### Common Questions
-
-**Q: Is this ready for production?**  
-A: No, this is a proof of concept. Production requires real AI integration, security, and HIPAA compliance.
-
-**Q: Can I customize the responses?**  
-A: Yes! Edit the `mockResponses` object in the JavaScript section of `index.html`.
-
-**Q: How do I add more categories?**  
-A: This requires code changes. See the developer documentation in `README.md`.
-
-**Q: Can I deploy this online?**  
-A: Yes! Upload `index.html` to any web hosting service. It's a single file with no dependencies.
-
----
-
-## 🎉 You're Ready!
-
-That's it! You now have a working healthcare triage chatbot POC.
-
-**Time to explore**: 5 minutes  
-**Time to understand**: 10 minutes  
-**Time to present**: 5 minutes  
-
-**Total time investment**: 20 minutes for a complete understanding
+1. **Test all features** in the frontend
+2. **Review the code** to understand the architecture
+3. **Customize** the diagnosis data for your use case
+4. **Integrate** real APIs (GraniteSpeech, IBM Watson, etc.)
+5. **Deploy** to production with proper security
 
 ---
 
-## 📚 Additional Resources
+**Built with ❤️ for better post-appointment care**
 
-- **Full Documentation**: `README.md`
-- **Technical Plan**: `clinician-copilot-plan.md`
-- **Demo Guide**: `DEMO_SCRIPT.md`
-- **Source Code**: `frontend/index.html`
-
----
-
-**Happy exploring! 🚀**
-
-*Questions? Check the README or review the demo script for more details.*
+*Ready to transform healthcare with AI!*

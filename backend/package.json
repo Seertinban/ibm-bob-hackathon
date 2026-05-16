@@ -1,7 +1,7 @@
 {
-  "name": "clinician-copilot-backend",
+  "name": "clinical-ai-backend",
   "version": "1.0.0",
-  "description": "Backend API for Clinician Copilot - AI-Powered Healthcare Triage",
+  "description": "Backend API for Clinical AI - Post-Appointment Care Assistant",
   "main": "src/server.js",
   "type": "module",
   "scripts": {
@@ -12,8 +12,9 @@
   "keywords": [
     "healthcare",
     "ai",
-    "triage",
+    "clinical",
     "medical",
+    "post-appointment",
     "chatbot"
   ],
   "author": "",
@@ -22,7 +23,6 @@
     "express": "^4.18.2",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
-    "@huggingface/inference": "^2.6.4",
     "uuid": "^9.0.1",
     "helmet": "^7.1.0",
     "express-rate-limit": "^7.1.5"

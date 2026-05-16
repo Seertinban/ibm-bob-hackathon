@@ -1,26 +1,67 @@
-# Clinician Copilot - Proof of Concept
+# Clinical AI - Post-Appointment Care Assistant
 
-A desktop-based healthcare application featuring an embedded, safe triage chatbox with category routing to handle low-risk patient inquiries.
+An AI-powered healthcare application that transforms post-doctor appointments into actionable treatment plans and provides ongoing patient support through intelligent chat interactions.
 
 ## 🎯 Overview
 
-**Clinician Copilot** (TriageFlow AI) is an AI-powered healthcare triage assistant that helps reduce administrative load by 40-60% through intelligent routing and automated responses to common patient inquiries.
+**Clinical AI** helps bridge the gap between doctor appointments and patient care by:
+- Converting voice recordings of appointments into structured treatment plans
+- Providing AI-powered chat support for post-appointment questions
+- Analyzing symptoms through image recognition
+- Escalating complex cases to human clinicians
+- Scheduling medications, tasks, and follow-up appointments
 
-### Key Features
+## ✨ Key Features
 
-- **Interactive Category-Primed Chatbox**: Three quick-start categories for efficient routing
-  - 🏥 Admin & Logistics
-  - 💊 General Medication
-  - 📋 Basic Symptom Education
+### 1. 🎙️ Post-Appointment Processing
+- **Speech-to-Text Conversion**: Transform voice recordings of doctor appointments into text using GraniteSpeech
+- **Clinical Note Generation**: Automatically create structured clinical notes from appointment transcripts
+- **Treatment Plan Extraction**: Identify and organize diagnoses, medications, and care instructions
 
-- **Safety-First Design**: Built-in red flag detection for critical medical situations
-- **Smart Response System**: Template-based responses with medical disclaimers
-- **Escalation Flow**: Seamless handoff to clinicians when needed
+### 2. 💬 AI Chatbot Assistant
+- **Context-Aware Conversations**: Chat with AI that understands your specific diagnosis and treatment plan
+- **Appointment Summarization**: Get clear summaries of what was discussed during your appointment
+- **Question Answering**: Ask follow-up questions about your diagnosis, medications, or care instructions
+
+### 3. 📅 Smart Scheduling
+- **Medication Reminders**: Automatic scheduling of medication doses
+- **Task Management**: Track treatment-related tasks and activities
+- **Follow-up Appointments**: Schedule and manage future doctor visits
+
+### 4. 📸 Symptom Analysis
+- **Image-Based Assessment**: Upload photos of symptoms for AI analysis
+- **Visual Tracking**: Monitor symptom progression over time
+- **Documentation**: Keep visual records for healthcare providers
+
+### 5. 🚨 Human Escalation
+- **Complexity Detection**: Automatically identify when issues require human intervention
+- **Seamless Handoff**: Transfer conversations to clinicians with full context
+- **Priority Routing**: Urgent cases get immediate attention
+
+## 🔄 Conceptual Flow
+
+```
+1. Doctor diagnoses patient (e.g., with Ligma)
+   ↓
+2. Patient records or uploads appointment audio
+   ↓
+3. System converts speech to text (GraniteSpeech STT)
+   ↓
+4. AI generates clinical note and treatment plan
+   ↓
+5. Diagnosis stored as structured JSON
+   ↓
+6. Patient can now:
+   - Chat with AI about their diagnosis
+   - Ask questions about treatment
+   - Schedule medications/appointments
+   - Upload symptom images
+   - Get escalated to clinician if needed
+```
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-
 - Modern web browser (Chrome, Firefox, Safari, or Edge)
 - No installation required for POC!
 
@@ -35,163 +76,136 @@ A desktop-based healthcare application featuring an embedded, safe triage chatbo
    - Simply double-click `index.html`, or
    - Right-click `index.html` → Open with → Your preferred browser
 
-3. **Start interacting**:
-   - The application will load immediately
-   - No server setup needed for this POC version
+3. **Start using the app**:
+   - Upload an appointment recording (simulated)
+   - Chat with the AI about your diagnosis
+   - Schedule medications and appointments
+   - Upload symptom images for analysis
 
 ## 📖 How to Use
 
-### Method 1: Category-First Approach
+### Step 1: Upload Appointment Recording
+1. Click "Upload Appointment Recording" button
+2. Select an audio file (MP3, WAV, M4A)
+3. Wait for speech-to-text processing
+4. Review the generated clinical note
 
-1. Click one of the three category cards at the top:
-   - **Admin & Logistics** (Blue) - For appointments, hours, fasting requirements
-   - **General Medication** (Green) - For medication questions, dosing, side effects
-   - **Basic Symptom Education** (Purple) - For lab results, symptom information
+### Step 2: Review Your Diagnosis
+1. View the structured diagnosis information
+2. See medications, dosages, and instructions
+3. Check scheduled follow-up appointments
 
-2. Type your question in the chat input field
-3. Press Enter or click "Send"
-4. Receive instant, category-specific responses
+### Step 3: Chat with AI Assistant
+1. Ask questions about your diagnosis
+2. Get clarification on treatment instructions
+3. Request medication information
+4. Schedule reminders and tasks
 
-### Method 2: Direct Question Approach
+### Step 4: Track Symptoms
+1. Upload symptom photos
+2. Get AI-powered analysis
+3. Track changes over time
+4. Share with your doctor
 
-1. Type your question directly in the chat input field
-2. The system will attempt to categorize and respond appropriately
-3. For best results, select a category pill first
+### Step 5: Get Help When Needed
+1. Complex questions trigger escalation
+2. Human clinician reviews your case
+3. Receive expert guidance
+4. Continue care seamlessly
 
-### Method 3: Category Pills in Chat
+## 🧪 Demo Scenarios
 
-1. Click one of the category pills below the chat window
-2. This sets the context for your conversation
-3. Ask follow-up questions within that category
-
-## 🧪 Testing Scenarios
-
-### Scenario 1: Admin Query (Happy Path)
-
+### Scenario 1: Post-Appointment Upload
 **Steps**:
-1. Click "Admin & Logistics" category card or pill
-2. Type: "What are your clinic hours?"
-3. Observe the response with clinic hours
-4. Notice the medical disclaimer at the bottom
-
-**Expected Result**: Clear response with operating hours and safety disclaimer
-
-### Scenario 2: Medication Query
-
-**Steps**:
-1. Click "General Medication" pill
-2. Type: "What if I miss my metformin dose?"
-3. Review the guidance provided
-
-**Expected Result**: Missed dose instructions with appropriate disclaimer
-
-### Scenario 3: Red Flag Detection (Critical)
-
-**Steps**:
-1. Type: "I'm having severe chest pain"
-2. Observe immediate escalation response
+1. Click "Upload Appointment Recording"
+2. Select demo audio file
+3. Watch as the system processes the recording
+4. Review the generated clinical note
 
 **Expected Result**: 
-- 🚨 Urgent care message displayed
-- Recommendation to call 911
-- Offer to package transcript for clinician
+- Transcript displayed
+- Clinical note generated
+- Diagnosis stored as JSON
+- Chat interface activated
 
-### Scenario 4: Symptom Education
-
+### Scenario 2: Medication Questions
 **Steps**:
-1. Click "Basic Symptom Education" pill
-2. Type: "What is HbA1c?"
-3. Read the educational response
+1. After uploading appointment, ask: "When should I take my medication?"
+2. AI responds based on your specific treatment plan
+3. Ask follow-up: "What if I miss a dose?"
 
-**Expected Result**: Clear explanation of HbA1c with normal ranges
+**Expected Result**: Personalized responses based on your diagnosis
 
-## 🎨 Features Demonstrated
+### Scenario 3: Symptom Image Upload
+**Steps**:
+1. Click "Upload Symptom Image"
+2. Select a photo
+3. Receive AI analysis
+4. Get recommendations
 
-### ✅ Implemented in POC
+**Expected Result**: Image analysis with actionable insights
 
-- [x] Clean, modern UI with gradient design
-- [x] Three interactive category cards
-- [x] Category pills for quick context switching
-- [x] Real-time chat interface
-- [x] Rule-based intent classification
-- [x] Template-based response generation
-- [x] Red flag keyword detection
-- [x] Emergency escalation flow
-- [x] Medical disclaimers on all responses
-- [x] Responsive design (mobile-friendly)
-- [x] Conversation history tracking
-- [x] Status indicators (AI Online)
+### Scenario 4: Escalation to Clinician
+**Steps**:
+1. Ask a complex medical question
+2. System detects complexity
+3. Escalation prompt appears
+4. Clinician receives full context
 
-### 🔮 Future Enhancements
+**Expected Result**: Seamless handoff with conversation history
 
-- [ ] Real LLM integration (Hugging Face Medical Llama)
-- [ ] IBM watsonx.ai model hosting
-- [ ] IBM watsonx Orchestrate workflow management
-- [ ] Clinician dashboard with queue management
-- [ ] User authentication and patient profiles
-- [ ] Secure transcript storage (HIPAA compliant)
-- [ ] Multi-language support
-- [ ] Voice input capability
-- [ ] Desktop app packaging (Electron/Tauri)
-- [ ] Analytics and usage metrics
+## 📊 Data Structure
 
-## 🛡️ Safety Features
-
-### Red Flag Keywords Detected
-
-The system monitors for critical medical situations including:
-
-- Chest pain, heart attack symptoms
-- Difficulty breathing, shortness of breath
-- Severe bleeding
-- Loss of consciousness
-- Stroke symptoms (FAST)
-- Suicidal thoughts, self-harm
-- Overdose, poisoning
-- Severe allergic reactions
-- Severe abdominal pain
-
-**When detected**: Immediate escalation with emergency care instructions
-
-## 📊 Mock Response Database
-
-### Admin & Logistics
-- Clinic hours and holiday schedules
-- Appointment booking information
-- Fasting requirements for tests
-- Insurance and coverage questions
-- Location and parking information
-
-### General Medication
-- Missed dose guidance
-- Common side effects information
-- Drug interaction warnings
-- Medication storage instructions
-
-### Basic Symptom Education
-- Lab result explanations (HbA1c, cholesterol, etc.)
-- Fever management guidelines
-- Blood pressure ranges
-- General health education
+### Diagnosis JSON Format
+```json
+{
+  "patientId": "P12345",
+  "appointmentDate": "2026-05-16T10:30:00Z",
+  "diagnosis": {
+    "condition": "Ligma",
+    "icd10Code": "A00.0",
+    "severity": "moderate",
+    "notes": "Patient presents with typical symptoms..."
+  },
+  "medications": [
+    {
+      "name": "Medication A",
+      "dosage": "500mg",
+      "frequency": "twice daily",
+      "duration": "14 days",
+      "instructions": "Take with food"
+    }
+  ],
+  "followUp": {
+    "date": "2026-05-30T10:30:00Z",
+    "reason": "Check progress",
+    "type": "in-person"
+  },
+  "tasks": [
+    {
+      "task": "Rest and hydration",
+      "frequency": "daily",
+      "duration": "1 week"
+    }
+  ]
+}
+```
 
 ## 🏗️ Technical Architecture
 
 ### Current POC Stack
-
 - **Frontend**: Pure HTML5, CSS3, JavaScript (Vanilla JS)
-- **Styling**: Custom CSS with CSS Variables
+- **Speech-to-Text**: GraniteSpeech (simulated in POC)
+- **Image Analysis**: Placeholder for future ML integration
+- **Data Storage**: LocalStorage (JSON format)
 - **State Management**: JavaScript objects
-- **Response Logic**: Template-based with keyword matching
-- **Safety Checking**: Keyword array matching
 
 ### Planned Production Stack
-
 - **Frontend**: React 18 with Vite
 - **Backend**: Node.js with Express.js
-- **AI Model**: Hugging Face Medical Llama
-- **Orchestration**: IBM watsonx Orchestrate
-- **Model Hosting**: IBM watsonx.ai
-- **Desktop**: Electron or Tauri
+- **STT Service**: IBM GraniteSpeech
+- **AI Model**: IBM watsonx.ai
+- **Image Analysis**: IBM Watson Visual Recognition
 - **Database**: PostgreSQL with encryption
 - **Authentication**: OAuth 2.0 / SAML
 
@@ -207,52 +221,59 @@ clinician-copilot-poc/
 │   │   └── styles/         # Additional stylesheets
 │   └── public/             # Static assets
 ├── backend/                # Future backend API
-├── docs/                   # Documentation
+│   ├── src/
+│   │   ├── server.js      # Express server
+│   │   ├── routes/        # API routes
+│   │   └── services/      # Business logic
+│   └── package.json
 └── README.md              # This file
 ```
 
-## 🎬 Demo Script
+## 🎨 Features Demonstrated
 
-### Introduction (30 seconds)
+### ✅ Implemented in POC
+- [x] Clean, modern UI with gradient design
+- [x] Appointment recording upload interface
+- [x] Speech-to-text simulation
+- [x] Clinical note generation
+- [x] Diagnosis JSON structure
+- [x] AI chatbot with context awareness
+- [x] Medication scheduling interface
+- [x] Symptom image upload
+- [x] Escalation detection and routing
+- [x] Responsive design (mobile-friendly)
 
-> "Welcome to Clinician Copilot, an AI-powered healthcare triage assistant designed to reduce clinic administrative load by 40-60%. This proof of concept demonstrates how we can intelligently route and respond to common patient inquiries."
+### 🔮 Future Enhancements
+- [ ] Real GraniteSpeech STT integration
+- [ ] IBM watsonx.ai model integration
+- [ ] Real-time image analysis
+- [ ] Clinician dashboard
+- [ ] User authentication
+- [ ] Secure data storage (HIPAA compliant)
+- [ ] Multi-language support
+- [ ] Push notifications for reminders
+- [ ] Integration with EHR systems
+- [ ] Analytics and insights
 
-### Feature Walkthrough (2 minutes)
+## 🛡️ Safety Features
 
-1. **Show Category Cards** (20 seconds)
-   - "We have three main categories: Admin & Logistics, General Medication, and Basic Symptom Education"
-   - Click each card to highlight the use cases
+### Escalation Triggers
+The system monitors for situations requiring human intervention:
+- Complex medical questions beyond AI scope
+- Contradictory information
+- Severe symptom reports
+- Medication interaction concerns
+- Patient confusion or distress
+- Emergency situations
 
-2. **Demonstrate Admin Query** (30 seconds)
-   - Click "Admin & Logistics"
-   - Type: "What are your clinic hours?"
-   - Show response with disclaimer
-
-3. **Demonstrate Medication Query** (30 seconds)
-   - Click "General Medication" pill
-   - Type: "What if I miss my dose?"
-   - Highlight the guidance provided
-
-4. **Demonstrate Safety Feature** (40 seconds)
-   - Type: "I have severe chest pain"
-   - Show immediate red flag detection
-   - Highlight emergency escalation flow
-   - "This is our safety-first approach in action"
-
-### Key Benefits (30 seconds)
-
-> "This system provides instant responses, reduces wait times, includes built-in safety checks, and seamlessly escalates to human clinicians when needed. It's designed to handle the 40-60% of inquiries that don't require immediate clinical attention."
-
-### Next Steps (30 seconds)
-
-> "The next phase involves integrating a real medical LLM from Hugging Face, connecting to IBM watsonx for orchestration and model hosting, and building out the clinician dashboard for managing escalated cases."
+**When detected**: Immediate escalation with full conversation context
 
 ## 🔒 Security & Compliance Notes
 
 ### Current POC
-- No data persistence (in-memory only)
+- No data persistence (localStorage only)
 - No user authentication
-- No PHI/PII collection
+- No PHI/PII transmission
 - Educational purposes only
 
 ### Production Requirements
@@ -265,7 +286,7 @@ clinician-copilot-poc/
 
 ## 📝 Medical Disclaimer
 
-**IMPORTANT**: This is a proof of concept for demonstration purposes only. The information provided by this system is for educational purposes and does not constitute medical advice, diagnosis, or treatment. 
+**IMPORTANT**: This is a proof of concept for demonstration purposes only. The information provided by this system is for educational purposes and does not constitute medical advice, diagnosis, or treatment.
 
 **For medical emergencies**:
 - Call 911 (US) or your local emergency number
@@ -275,19 +296,11 @@ clinician-copilot-poc/
 ## 🤝 Contributing
 
 This is a proof of concept. For production development:
-
-1. Review the architecture plan in `clinician-copilot-plan.md`
-2. Follow the implementation phases outlined
-3. Ensure all safety features are thoroughly tested
+1. Review the architecture plan
+2. Follow implementation phases
+3. Ensure all safety features are tested
 4. Maintain medical disclaimer compliance
 5. Document all changes
-
-## 📞 Support & Feedback
-
-For questions or feedback about this POC:
-- Review the detailed plan: `clinician-copilot-plan.md`
-- Check the architecture diagrams
-- Test all scenarios listed above
 
 ## 📄 License
 
@@ -295,6 +308,6 @@ Proof of Concept - Internal Use Only
 
 ---
 
-**Built with ❤️ for better healthcare experiences**
+**Built with ❤️ for better post-appointment care**
 
-*Reducing administrative burden, one conversation at a time.*
+*Empowering patients with AI-powered healthcare support.*

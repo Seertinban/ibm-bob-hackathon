@@ -58,14 +58,16 @@ app.use('/api/chat', chatRoutes);
 // Root endpoint
 app.get('/', (req, res) => {
     res.json({
-        name: 'Clinician Copilot API',
+        name: 'Clinical AI Backend API',
         version: '1.0.0',
-        description: 'Backend API for AI-Powered Healthcare Triage',
+        description: 'Backend API for Post-Appointment Care Assistant',
         endpoints: {
             health: '/health',
             chat: '/api/chat',
             createSession: '/api/chat/session',
             getSession: '/api/chat/session/:sessionId',
+            uploadAppointment: '/api/chat/appointment',
+            analyzeSymptom: '/api/chat/symptom',
             escalate: '/api/chat/escalate',
             escalatedSessions: '/api/chat/escalated',
             stats: '/api/chat/stats'
@@ -96,25 +98,19 @@ app.use((err, req, res, next) => {
 // Start server
 app.listen(PORT, () => {
     console.log('='.repeat(50));
-    console.log('🏥 Clinician Copilot Backend Server');
+    console.log('🏥 Clinical AI Backend Server');
     console.log('='.repeat(50));
     console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
     console.log(`Server running on: http://localhost:${PORT}`);
     console.log(`Health check: http://localhost:${PORT}/health`);
     console.log(`API endpoint: http://localhost:${PORT}/api/chat`);
     console.log('='.repeat(50));
-    
-    // Check Hugging Face configuration
-    if (!process.env.HUGGINGFACE_API_KEY) {
-        console.warn('⚠️  WARNING: HUGGINGFACE_API_KEY not set!');
-        console.warn('   The AI service will not work without an API key.');
-        console.warn('   Please set it in your .env file.');
-        console.log('='.repeat(50));
-    } else {
-        console.log('✅ Hugging Face API key configured');
-        console.log(`   Model: ${process.env.HUGGINGFACE_MODEL || 'epfl-llm/meditron-7b'}`);
-        console.log('='.repeat(50));
-    }
+    console.log('✅ Server ready for Clinical AI operations');
+    console.log('   - Appointment processing');
+    console.log('   - Symptom analysis');
+    console.log('   - AI chat support');
+    console.log('   - Escalation management');
+    console.log('='.repeat(50));
 });
 
 // Graceful shutdown
